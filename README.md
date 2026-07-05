@@ -50,7 +50,8 @@ Any agent harness can use the skill directly because the runtime artifact is `SK
 For example:
 
 ```bash
-git clone https://github.com/DG303/humanizer.git /path/to/your/skills/humanizer
+git clone https://github.com/DG303/humanizer.git /tmp/humanizer
+cp -r /tmp/humanizer/skills/humanizer /path/to/your/skills/humanizer
 ```
 
 Or, if you already have this repo cloned:

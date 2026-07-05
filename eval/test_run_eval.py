@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -64,6 +65,23 @@ def test_passes_derivation():
     assert run_eval.passes(verdict([], 3, 5)) is False
     assert run_eval.passes(verdict([], 5, 3)) is False
     assert run_eval.passes(verdict([], 4, 4)) is True
+
+
+def test_run_records_skill_path_in_results(tmp_path, monkeypatch):
+    clean = run_eval.Verdict(
+        patterns_found=[], meaning_preservation=5, coverage=5,
+        naturalness=5, notes="clean")
+    monkeypatch.setattr(run_eval.anthropic, "Anthropic", lambda: object())
+    monkeypatch.setattr(run_eval, "humanize", lambda *a, **k: "rewrite text")
+    monkeypatch.setattr(run_eval, "judge", lambda *a, **k: clean)
+    monkeypatch.setattr(run_eval, "RESULTS_DIR", tmp_path)
+
+    fixture = sorted(run_eval.FIXTURES_DIR.glob("*.md"))[0]
+    failures = run_eval.run(fixture.stem, run_eval.DEFAULT_SKILL_PATH)
+
+    assert failures == 0
+    result = json.loads((tmp_path / f"{fixture.stem}.json").read_text())
+    assert result["skill_path"] == str(run_eval.DEFAULT_SKILL_PATH)
 
 
 def test_fixtures_exist_and_nonempty():

@@ -3,7 +3,8 @@
 
 For each fixture in eval/fixtures/, generate a humanized rewrite using
 SKILL.md's body as the system prompt, then have a judge model score the
-rewrite against the skill's own numbered pattern list.
+rewrite against the skill's own numbered pattern list. The skill file
+defaults to skills/humanizer/SKILL.md and is overridable with --skill-path.
 
 Costs API tokens: 2 calls per fixture per run. Check before re-running.
 """
@@ -150,6 +151,7 @@ def run(fixture_filter: str | None, skill_path: Path) -> int:
             result = {
                 "fixture": fixture.name,
                 "model": MODEL,
+                "skill_path": str(skill_path),
                 "rewrite": rewrite,
                 "verdict": None,
                 "error": str(exc),
@@ -163,6 +165,7 @@ def run(fixture_filter: str | None, skill_path: Path) -> int:
         result = {
             "fixture": fixture.name,
             "model": MODEL,
+            "skill_path": str(skill_path),
             "rewrite": rewrite,
             "verdict": verdict.model_dump(),
             "passed": passed,
