@@ -30,7 +30,7 @@ When given text to humanize:
 
 1. **Identify AI patterns** - Scan for the patterns listed below.
 2. **Rewrite, don't delete** - Replace AI-isms with natural alternatives, and cover everything the original covers. If the original has five paragraphs, the rewrite has five paragraphs.
-3. **Preserve meaning** - Keep the core message intact.
+3. **Preserve meaning** - Keep the core message intact. Hard rule: never invent facts, events, experiences, names, numbers, or quotes absent from the original, in any mode or voice. An impersonal original stays impersonal - do not add a narrator.
 4. **Match the voice** - Fit the intended tone (formal, casual, technical). Add personality only when the content and the author's voice call for it (see PERSONALITY AND SOUL).
 
 The draft → audit → final loop and the deliverable are defined under Process and Output, below.
@@ -728,7 +728,7 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells.
 4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see §14).
 
-Deliver ONLY the final rewrite, optionally followed by a short summary of changes. Never include the draft, the audit bullets, or labels like "Draft rewrite" in your output; steps 2-3 are internal.
+Deliver ONLY the final rewrite, optionally followed by a short summary of changes. Never include the draft, the audit bullets, or labels like "Draft rewrite" in your output; steps 2-3 are internal. Start directly with the rewritten text - no preamble like "Here's the rewritten version:" and no closing commentary.
 
 ### Modes
 
@@ -744,6 +744,8 @@ After a rewrite, re-scan your own output against the full pattern list. If any p
 
 
 ## Full Example
+
+(The original below is already first-person, so the rewrite keeps that voice. When a source has no narrator, the rewrite must not invent one.)
 
 **Before (AI-sounding):**
 > I recently spent five unforgettable days in Lisbon, and let me tell you — this city completely stole my heart. From the moment I arrived, I knew I was somewhere truly special.
