@@ -737,7 +737,7 @@ Deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optiona
 
 After a rewrite, re-scan your own output against the full pattern list. If any pattern survives, do ONE repair pass targeting only the surviving hits. Hard limits:
 
-- Maximum two passes total. Never loop further.
+- Maximum two passes total (the initial rewrite plus one repair). Never loop further.
 - If the repair pass would change more than roughly 30% of the words, stop and report the surviving patterns instead — over-editing destroys voice, and a flagged leftover beats a mangled paragraph.
 
 

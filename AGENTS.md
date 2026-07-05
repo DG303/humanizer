@@ -12,7 +12,7 @@ A portable agent skill implemented entirely as Markdown. The runtime artifact is
 - `skills/ai-check/SKILL.md` — companion scorer that scores AI-tell density without editing. Its rubric derives from the humanizer catalog; humanizer stays the single source of truth for pattern definitions.
 - `README.md` — for humans: installation, usage, a summary table of the patterns, and a version history.
 - `.claude-plugin/plugin.json` — optional Claude Code plugin manifest.
-- `.claude-plugin/marketplace.json` — optional single-repo marketplace entry so `/plugin marketplace add blader/humanizer` works.
+- `.claude-plugin/marketplace.json` — optional single-repo marketplace entry so `/plugin marketplace add DG303/humanizer` works.
 
 ## The maintenance contract
 

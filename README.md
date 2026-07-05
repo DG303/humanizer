@@ -41,7 +41,7 @@ Claude Code users can also install Humanizer as a plugin:
 /plugin install humanizer@humanizer
 ```
 
-The skill is then invoked as `/humanizer:humanizer`.
+The skills are then invoked as `/humanizer:humanizer` (rewrite) and `/humanizer:ai-check` (score without editing).
 
 ### Manual
 
