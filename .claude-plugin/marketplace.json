@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
   "name": "humanizer",
   "owner": {
-    "name": "blader",
-    "url": "https://github.com/blader"
+    "name": "DG303",
+    "url": "https://github.com/DG303"
   },
   "description": "The humanizer skill, installable as a Claude Code plugin.",
   "plugins": [

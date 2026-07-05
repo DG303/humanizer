@@ -4,11 +4,11 @@
   "description": "Remove signs of AI-generated writing from text, making it sound more natural and human. Based on Wikipedia's \"Signs of AI writing\" guide.",
   "version": "2.8.2",
   "author": {
-    "name": "blader",
-    "url": "https://github.com/blader"
+    "name": "DG303",
+    "url": "https://github.com/DG303"
   },
-  "homepage": "https://github.com/blader/humanizer",
-  "repository": "https://github.com/blader/humanizer",
+  "homepage": "https://github.com/DG303/humanizer",
+  "repository": "https://github.com/DG303/humanizer",
   "license": "MIT",
   "keywords": ["writing", "editing", "ai-detection", "humanize", "prose", "style"]
 }

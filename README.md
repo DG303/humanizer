@@ -2,6 +2,8 @@
 
 A portable agent skill that removes signs of AI-generated writing from text, making it sound more natural and human. It is plain Markdown, so it can run in any harness that supports skill-style instructions.
 
+This is a fork of [blader/humanizer](https://github.com/blader/humanizer) that adds an LLM-judge eval harness and eval-driven prompt improvements.
+
 ## Installation
 
 ### Skills CLI
@@ -9,7 +11,7 @@ A portable agent skill that removes signs of AI-generated writing from text, mak
 Install with the cross-agent skills CLI:
 
 ```bash
-npx skills add blader/humanizer
+npx skills add DG303/humanizer
 ```
 
 Update an existing install:
@@ -21,13 +23,13 @@ npx skills update humanizer
 To install into every supported agent harness:
 
 ```bash
-npx skills add blader/humanizer --agent '*'
+npx skills add DG303/humanizer --agent '*'
 ```
 
 To target one configured harness, pass its agent name:
 
 ```bash
-npx skills add blader/humanizer --agent <agent-name>
+npx skills add DG303/humanizer --agent <agent-name>
 ```
 
 ### Claude Code plugin
@@ -35,7 +37,7 @@ npx skills add blader/humanizer --agent <agent-name>
 Claude Code users can also install Humanizer as a plugin:
 
 ```
-/plugin marketplace add blader/humanizer
+/plugin marketplace add DG303/humanizer
 /plugin install humanizer@humanizer
 ```
 
@@ -48,7 +50,7 @@ Any agent harness can use the skill directly because the runtime artifact is `SK
 For example:
 
 ```bash
-git clone https://github.com/blader/humanizer.git /path/to/your/skills/humanizer
+git clone https://github.com/DG303/humanizer.git /path/to/your/skills/humanizer
 ```
 
 Or, if you already have this repo cloned:
