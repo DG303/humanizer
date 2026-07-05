@@ -166,7 +166,7 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
 | 34 | **Placeholder text and template leftovers** | "[Company Name]... since [year]" | "Acme Robotics... since 2014" |
-| 35 | **Chatbot citation and markup artifacts** | "adopted it citeturn0search2" | Remove the token or cite a real source |
+| 35 | **Chatbot citation and markup artifacts** | "gained enterprise adoption citeturn0search2" | Remove the token; cite only a verifiable source |
 | 36 | **AI-tool URL tracking parameters** | "launch?utm_source=chatgpt.com" | Strip the tracking parameter |
 
 ## Full Example

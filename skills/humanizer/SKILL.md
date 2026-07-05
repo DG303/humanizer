@@ -524,7 +524,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 ### 34. Placeholder Text and Template Leftovers
 
-**Words to watch:** [Your Name], [Company], [insert X here], [describe the specific section], 20XX, YYYY-MM-DD, <!-- add if available -->, Lorem ipsum
+**Words to watch:** [Your Name], [Company], [insert X here], [describe the specific section], 20XX, YYYY-MM-DD (as stand-in values in prose, not when documenting a date format), <!-- add if available -->, Lorem ipsum
 
 **Problem:** LLMs generate fill-in-the-blank scaffolding, and drafts ship with the blanks still in them. A surviving placeholder is a near-certain tell and an embarrassing one.
 
@@ -536,6 +536,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 If the real value is unknown, delete the sentence rather than leaving the bracket.
 
+
 ### 35. Chatbot Citation and Markup Artifacts
 
 **Words to watch:** citeturn0search0, contentReference[oaicite:...], oai_citation, [attached_file:1], grok_card, dangling footnote characters that link to nothing
@@ -543,12 +544,13 @@ If the real value is unknown, delete the sentence rather than leaving the bracke
 **Problem:** Copy-pasting from chat interfaces preserves internal citation tokens and reference markup that render as gibberish outside the chat window.
 
 **Before:**
-> The framework was released in 2019 and adopted by several Fortune 500 companies citeturn0search2.
+> The framework was released in 2019 and quickly gained enterprise adoption citeturn0search2.
 
 **After:**
-> The framework was released in 2019; Walmart and Target both described production deployments at KubeCon 2021.
+> The framework was released in 2019 and quickly gained enterprise adoption.
 
-Delete the token. If the citation mattered, replace it with a real reference.
+Delete the token. If the citation mattered, replace it with a real reference you can verify — never an invented one.
+
 
 ### 36. AI-Tool URL Tracking Parameters
 
@@ -582,6 +584,7 @@ A clean human writer can hit several of the patterns above without any AI involv
 - **Unsourced claims.** Most of the web is unsourced. Lack of citations doesn't prove anything.
 - **Correct, complex formatting.** Visual editors and templates produce clean output without any AI.
 - **Secondhand text.** Do not rewrite watched phrases inside quotations, titles, proper names, or examples where the phrase is being discussed rather than used.
+- **Citation and reference-link brackets.** `[1]`, `[citation needed]`, `[Author, Year]`, and Markdown reference links (`[text][1]`) are ordinary citation/link syntax — only flag brackets that contain instructional filler (`[insert X]`, `[Your Name]`) or literal tool tokens (`citeturn...`, `oai_citation`, `contentReference[oaicite:...]`).
 
 When in doubt, look for **clusters** of tells, not isolated ones. A single em dash means nothing; em dashes plus rule-of-three plus *vibrant tapestry* plus a "Conclusion" section is a confession.
 
