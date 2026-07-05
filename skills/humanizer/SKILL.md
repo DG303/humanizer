@@ -610,6 +610,53 @@ Rewrite the out-of-register portion to match the document's dominant voice, not 
 For a run of short, clipped fragments, see #31 (staccato drama) instead — this pattern targets uniform mid-length sentences, not short ones.
 
 
+### 40. Interchangeable Paragraphs
+
+**Signs to watch:** swap two body paragraphs; if nothing breaks, they're parallel blocks, not an argument
+
+**Problem:** LLMs emit self-contained mini-essays stacked in sequence. Human arguments accumulate: paragraph N+1 leans on something concrete established in paragraph N.
+
+**Before:**
+> Caching improves response times by storing frequent results. It reduces database load significantly.
+>
+> Monitoring provides visibility into system behavior. It helps teams detect issues early.
+
+**After:**
+> Caching improves response times by storing frequent results and cuts database load.
+>
+> That load reduction only helps if you can see it working: monitoring gives teams the visibility to catch issues in the cache layer early.
+
+Make each paragraph reference, extend, or complicate the one before it. Build the connection from claims already in the draft or from the author's knowledge — never invent facts to glue paragraphs together. If two paragraphs are truly interchangeable, merge or cut.
+
+### 41. "Whether" Paragraph Closers
+
+**Phrases to watch:** Whether you're..., Whether they..., Whether it's... (as the final sentence of a paragraph)
+
+**Problem:** Paragraphs that end by restating their own scope as a hedged summary, mimicking SEO section structure. The paragraph should end on its strongest specific point.
+
+**Before:**
+> The library supports batching, retries, and connection pooling. Whether you're building a small script or a large distributed system, it has the tools you need.
+
+**After:**
+> The library supports batching, retries, and connection pooling.
+
+Cut the closer. If the author has a concrete payoff to end on, use it — never invent one.
+
+### 42. Low Information Density (Treadmill Writing)
+
+**Phrases to watch:** In other words, Put simply, To put it another way, Essentially, That is to say (mid-paragraph, restating rather than advancing)
+
+**Problem:** A paragraph makes its point in sentence one, then paraphrases itself for three more sentences. Humans advance; models circle. Apply the test sentence by sentence: what is actually new here?
+
+**Before:**
+> Code review catches defects before they reach production. In other words, reviewing code helps find bugs early. This early detection means problems are identified before deployment. Essentially, review is a pre-production quality gate.
+
+**After:**
+> Code review catches defects before they reach production.
+
+A paragraph that loses most of its words and reads better is the right outcome. Replace the deleted restatements with new facts only if the author has them.
+
+
 ## DETECTION GUIDANCE
 
 ### What NOT to flag (false positives)
@@ -617,7 +664,7 @@ For a run of short, clipped fragments, see #31 (staccato drama) instead — this
 A clean human writer can hit several of the patterns above without any AI involvement. Before rewriting, sanity-check that you are not gutting legitimate prose. The following are *not* reliable indicators on their own:
 
 - **Perfect grammar and consistent style.** Many writers are professionals or have been edited. Polish does not equal AI.
-- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot. The tell in #37 is not register mixing in general but one sharp seam — stock formal AI vocabulary (pattern 7 words like 'imperative', 'necessitates') stapled into an otherwise consistent voice — not habitual code-switching throughout a document.
+- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot. The tell in #37 is not register mixing in general but one sharp seam — stock formal AI vocabulary (stock formal vocabulary like 'imperative', 'necessitates') stapled into an otherwise consistent voice — not habitual code-switching throughout a document.
 - **"Bland" or "robotic" prose.** AI prose has *specific* tells. Generic dryness without those tells is just dry writing.
 - **Formal or academic vocabulary.** AI overuses *specific* fancy words (see §7), not all fancy words. Don't flatten "ostensibly" or "constituent" just because they sound brainy.
 - **Letter-style opening or closing on a comment.** Salutations and sign-offs predate ChatGPT by centuries.

@@ -101,7 +101,7 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
-## 39 Patterns Detected (with Before/After Examples)
+## 42 Patterns Detected (with Before/After Examples)
 
 ### Content Patterns
 
@@ -176,6 +176,9 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 | 37 | **Sudden register shift** | "gonna push the fix tonight... It is imperative to note, however" | "gonna push the fix tonight... still want to test more before we ship it though" |
 | 38 | **Question-format headings** | "Why is connection pooling important?" | "Connection pooling" |
 | 39 | **Uniform sentence length** | "The migration finished ahead of schedule last quarter. The team documented every step of the process." | "The migration finished early. The team documented every step, and..." |
+| 40 | **Interchangeable paragraphs** | "Caching improves response times... Monitoring provides visibility into system behavior." | "Caching improves response times... That load reduction only helps if you can see it working: monitoring gives teams..." |
+| 41 | **"Whether" paragraph closers** | "Whether you're building a small script or a large distributed system, it has the tools you need." | Cut the closer |
+| 42 | **Low information density** | "In other words, reviewing code helps find bugs early... Essentially, review is a pre-production quality gate." | Cut the restatements |
 
 ## Full Example
 
