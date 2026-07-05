@@ -89,7 +89,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 1. Undue Emphasis on Significance, Legacy, and Broader Trends
 
-**Words to watch:** stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted
+**Words to watch:** stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted, speaks to, embodies, is a symbol of
 
 **Problem:** LLM writing puffs up importance by adding statements about how arbitrary aspects represent or contribute to a broader topic.
 
@@ -223,6 +223,8 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 11. Elegant Variation (Synonym Cycling)
 
+**Signs to watch:** cycling entire noun phrases for one referent (the artist → the visionary creator → the non-conformist painter)
+
 **Problem:** AI has repetition-penalty code causing excessive synonym substitution.
 
 **Before:**
@@ -276,6 +278,8 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 
 ### 15. Overuse of Boldface
+
+**Signs to watch:** patternless mid-sentence bolding of 1-4 word spans, **markdown bold** in contexts that don't render markdown (emails, plain-text posts)
 
 **Problem:** AI chatbots emphasize phrases in boldface mechanically.
 
@@ -382,6 +386,8 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 ## FILLER AND HEDGING
 
 ### 23. Filler Phrases
+
+**Phrases to watch:** it should be noted that, it is essential to, in the context of, the implementation of
 
 **Before → After:**
 - "In order to achieve this goal" → "To achieve this"
