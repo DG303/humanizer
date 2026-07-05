@@ -173,9 +173,9 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 37 | **Sudden register shift** | Formal filler dropped into casual, typo-flecked text | Match the document's dominant voice |
+| 37 | **Sudden register shift** | "gonna push the fix tonight... It is imperative to note, however" | "gonna push the fix tonight... still want to test more before we ship it though" |
 | 38 | **Question-format headings** | "Why is connection pooling important?" | "Connection pooling" |
-| 39 | **Uniform sentence length** | Four sentences in a row, each 12-14 words | Vary sentence length — short punches next to long runs |
+| 39 | **Uniform sentence length** | "The migration finished ahead of schedule last quarter. The team documented every step of the process." | "The migration finished early. The team documented every step, and..." |
 
 ## Full Example
 

@@ -569,7 +569,7 @@ Delete the token. If the citation mattered, replace it with a real reference you
 
 ### 37. Sudden Register Shift
 
-**Words to watch:** no fixed trigger words — watch for a paragraph of polished formal prose adjacent to casual text with typos, or American spellings appearing mid-document in British-English text
+**Signs to watch:** a paragraph of polished formal prose adjacent to casual text with typos, or American spellings appearing mid-document in British-English text
 
 **Problem:** Mixed human-and-AI documents alternate between two voices: the model's flawless formal register and the author's natural one. The seam is the tell, not either voice alone.
 
@@ -577,9 +577,10 @@ Delete the token. If the citation mattered, replace it with a real reference you
 > gonna push the fix tonight, tests are green on my box. It is imperative to note, however, that the deployment pipeline necessitates comprehensive validation prior to production release.
 
 **After:**
-> gonna push the fix tonight, tests are green on my box. still want a staging run before we ship it though.
+> gonna push the fix tonight, tests are green on my box. still want to test more before we ship it though.
 
 Rewrite the out-of-register portion to match the document's dominant voice, not the other way around.
+
 
 ### 38. Question-Format Headings
 
@@ -593,9 +594,10 @@ Rewrite the out-of-register portion to match the document's dominant voice, not 
 **After:**
 > ## Connection pooling
 
+
 ### 39. Uniform Sentence Length
 
-**Words to watch:** no trigger words — count words per sentence; three or more consecutive sentences within a few words of the same length is the signal
+**Signs to watch:** count words per sentence; three or more consecutive sentences within a few words of the same length is the signal
 
 **Problem:** LLM output converges on statistically average sentences, usually 15–25 words each. Human writing swings between three-word punches and forty-word runs.
 
@@ -603,7 +605,9 @@ Rewrite the out-of-register portion to match the document's dominant voice, not 
 > The migration finished ahead of schedule last quarter. The team documented every step of the process. The new system handles twice the previous load. The stakeholders expressed satisfaction with the results.
 
 **After:**
-> The migration finished early. The team documented every step, and the new system now handles twice the load we saw before the cutover, which is what finally satisfied the stakeholders.
+> The migration finished early. The team documented every step, and the new system now handles twice the load it did before the cutover. Stakeholders were satisfied with the results.
+
+For a run of short, clipped fragments, see #31 (staccato drama) instead — this pattern targets uniform mid-length sentences, not short ones.
 
 
 ## DETECTION GUIDANCE
@@ -613,7 +617,7 @@ Rewrite the out-of-register portion to match the document's dominant voice, not 
 A clean human writer can hit several of the patterns above without any AI involvement. Before rewriting, sanity-check that you are not gutting legitimate prose. The following are *not* reliable indicators on their own:
 
 - **Perfect grammar and consistent style.** Many writers are professionals or have been edited. Polish does not equal AI.
-- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot.
+- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot. The tell in #37 is not register mixing in general but one sharp seam — stock formal AI vocabulary (pattern 7 words like 'imperative', 'necessitates') stapled into an otherwise consistent voice — not habitual code-switching throughout a document.
 - **"Bland" or "robotic" prose.** AI prose has *specific* tells. Generic dryness without those tells is just dry writing.
 - **Formal or academic vocabulary.** AI overuses *specific* fancy words (see §7), not all fancy words. Don't flatten "ostensibly" or "constituent" just because they sound brainy.
 - **Letter-style opening or closing on a comment.** Salutations and sign-offs predate ChatGPT by centuries.
@@ -621,6 +625,7 @@ A clean human writer can hit several of the patterns above without any AI involv
 - **Curly quotes alone.** macOS, Word, Google Docs, and most CMSes auto-curl by default. Curly quotes only count when stacked with other tells.
 - **Em dashes alone.** Many editors and journalists use them often. Em dashes are evidence only when paired with formulaic sales-y rhythm.
 - **One short emphatic sentence.** Humans use clipped sentences to land a point. Flag staccato drama only when several short fragments appear in a row and inflate the tone.
+- **Legitimately uniform prose.** Legal clauses, technical specs, glossary entries, and deliberately flat quoted dialogue can be uniform in length by genre convention, not by AI default.
 - **"Honestly" or "look" mid-sentence.** These are ordinary in casual writing. The tell is the standalone theatrical opener, not the word itself.
 - **Unsourced claims.** Most of the web is unsourced. Lack of citations doesn't prove anything.
 - **Correct, complex formatting.** Visual editors and templates produce clean output without any AI.
