@@ -103,7 +103,7 @@ def judge(client: anthropic.Anthropic, skill_body: str,
           original: str, rewrite: str) -> Verdict:
     resp = client.messages.parse(
         model=MODEL,
-        max_tokens=8000,
+        max_tokens=16000,
         system=[{
             "type": "text",
             "text": (JUDGE_INSTRUCTIONS
