@@ -101,7 +101,7 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
-## 33 Patterns Detected (with Before/After Examples)
+## 36 Patterns Detected (with Before/After Examples)
 
 ### Content Patterns
 
@@ -160,6 +160,14 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 | 23 | **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
 | 24 | **Excessive hedging** | "could potentially possibly" | "may" |
 | 25 | **Generic conclusions** | "The future looks bright" | Specific plans or facts |
+
+### Artifact Patterns
+
+| # | Pattern | Before | After |
+|---|---------|--------|-------|
+| 34 | **Placeholder text and template leftovers** | "[Company Name]... since [year]" | "Acme Robotics... since 2014" |
+| 35 | **Chatbot citation and markup artifacts** | "adopted it citeturn0search2" | Remove the token or cite a real source |
+| 36 | **AI-tool URL tracking parameters** | "launch?utm_source=chatgpt.com" | Strip the tracking parameter |
 
 ## Full Example
 

@@ -520,6 +520,49 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > Whether it's worth the price depends on how often you'll use it.
 
 
+## ARTIFACT PATTERNS
+
+### 34. Placeholder Text and Template Leftovers
+
+**Words to watch:** [Your Name], [Company], [insert X here], [describe the specific section], 20XX, YYYY-MM-DD, <!-- add if available -->, Lorem ipsum
+
+**Problem:** LLMs generate fill-in-the-blank scaffolding, and drafts ship with the blanks still in them. A surviving placeholder is a near-certain tell and an embarrassing one.
+
+**Before:**
+> Thank you for your interest in [Company Name]. Our team of [number] experts has been serving the [industry] sector since [year].
+
+**After:**
+> Thank you for your interest in Acme Robotics. Our team of twelve engineers has built warehouse automation since 2014.
+
+If the real value is unknown, delete the sentence rather than leaving the bracket.
+
+### 35. Chatbot Citation and Markup Artifacts
+
+**Words to watch:** citeturn0search0, contentReference[oaicite:...], oai_citation, [attached_file:1], grok_card, dangling footnote characters that link to nothing
+
+**Problem:** Copy-pasting from chat interfaces preserves internal citation tokens and reference markup that render as gibberish outside the chat window.
+
+**Before:**
+> The framework was released in 2019 and adopted by several Fortune 500 companies citeturn0search2.
+
+**After:**
+> The framework was released in 2019; Walmart and Target both described production deployments at KubeCon 2021.
+
+Delete the token. If the citation mattered, replace it with a real reference.
+
+### 36. AI-Tool URL Tracking Parameters
+
+**Words to watch:** utm_source=chatgpt.com, utm_source=openai, utm_source=copilot.com, referrer=grok.com
+
+**Problem:** Some chat tools append tracking parameters to URLs they generate. Leaving them in links a document directly to the tool that wrote it.
+
+**Before:**
+> See the announcement (https://example.com/blog/launch?utm_source=chatgpt.com) for details.
+
+**After:**
+> See the announcement (https://example.com/blog/launch) for details.
+
+
 ## DETECTION GUIDANCE
 
 ### What NOT to flag (false positives)
