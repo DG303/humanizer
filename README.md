@@ -101,7 +101,7 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
-## 36 Patterns Detected (with Before/After Examples)
+## 39 Patterns Detected (with Before/After Examples)
 
 ### Content Patterns
 
@@ -168,6 +168,14 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 | 34 | **Placeholder text and template leftovers** | "[Company Name]... since [year]" | "Acme Robotics... since 2014" |
 | 35 | **Chatbot citation and markup artifacts** | "gained enterprise adoption citeturn0search2" | Remove the token; cite only a verifiable source |
 | 36 | **AI-tool URL tracking parameters** | "launch?utm_source=chatgpt.com" | Strip the tracking parameter |
+
+### Rhythm and Register Patterns
+
+| # | Pattern | Before | After |
+|---|---------|--------|-------|
+| 37 | **Sudden register shift** | Formal filler dropped into casual, typo-flecked text | Match the document's dominant voice |
+| 38 | **Question-format headings** | "Why is connection pooling important?" | "Connection pooling" |
+| 39 | **Uniform sentence length** | Four sentences in a row, each 12-14 words | Vary sentence length — short punches next to long runs |
 
 ## Full Example
 

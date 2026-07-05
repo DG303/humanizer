@@ -565,6 +565,47 @@ Delete the token. If the citation mattered, replace it with a real reference you
 > See the announcement (https://example.com/blog/launch) for details.
 
 
+## RHYTHM AND REGISTER PATTERNS
+
+### 37. Sudden Register Shift
+
+**Words to watch:** no fixed trigger words — watch for a paragraph of polished formal prose adjacent to casual text with typos, or American spellings appearing mid-document in British-English text
+
+**Problem:** Mixed human-and-AI documents alternate between two voices: the model's flawless formal register and the author's natural one. The seam is the tell, not either voice alone.
+
+**Before:**
+> gonna push the fix tonight, tests are green on my box. It is imperative to note, however, that the deployment pipeline necessitates comprehensive validation prior to production release.
+
+**After:**
+> gonna push the fix tonight, tests are green on my box. still want a staging run before we ship it though.
+
+Rewrite the out-of-register portion to match the document's dominant voice, not the other way around.
+
+### 38. Question-Format Headings
+
+**Words to watch:** What makes X unique?, Why is Y important?, How does Z work?
+
+**Problem:** Models trained on FAQ and SEO content default to question headings. Human editors of long-form prose rarely do.
+
+**Before:**
+> ## Why is connection pooling important?
+
+**After:**
+> ## Connection pooling
+
+### 39. Uniform Sentence Length
+
+**Words to watch:** no trigger words — count words per sentence; three or more consecutive sentences within a few words of the same length is the signal
+
+**Problem:** LLM output converges on statistically average sentences, usually 15–25 words each. Human writing swings between three-word punches and forty-word runs.
+
+**Before:**
+> The migration finished ahead of schedule last quarter. The team documented every step of the process. The new system handles twice the previous load. The stakeholders expressed satisfaction with the results.
+
+**After:**
+> The migration finished early. The team documented every step, and the new system now handles twice the load we saw before the cutover, which is what finally satisfied the stakeholders.
+
+
 ## DETECTION GUIDANCE
 
 ### What NOT to flag (false positives)
