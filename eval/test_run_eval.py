@@ -1,17 +1,26 @@
+import re
 from pathlib import Path
+
+import pydantic
+import pytest
 
 import run_eval
 
 
 def test_load_skill_body_strips_frontmatter():
-    body = run_eval.load_skill_body()
+    body = run_eval.load_skill_body(run_eval.DEFAULT_SKILL_PATH)
     assert body.startswith("# Humanizer")
     assert "allowed-tools" not in body.split("\n\n")[0]
 
 
+def test_default_skill_path_is_two_skill_layout():
+    assert run_eval.DEFAULT_SKILL_PATH == run_eval.ROOT / "skills" / "humanizer" / "SKILL.md"
+    assert run_eval.DEFAULT_SKILL_PATH.exists()
+
+
 def test_skill_body_contains_pattern_rubric():
-    body = run_eval.load_skill_body()
-    assert "Em" in body or "em dash" in body.lower()
+    body = run_eval.load_skill_body(run_eval.DEFAULT_SKILL_PATH)
+    assert len(re.findall(r"^### \d+\.", body, re.M)) >= 20
 
 
 def test_verdict_schema_accepts_judge_shape():
@@ -23,11 +32,38 @@ def test_verdict_schema_accepts_judge_shape():
         "meaning_preservation": 4,
         "coverage": 5,
         "naturalness": 3,
-        "overall_pass": False,
         "notes": "One em dash survived the rewrite.",
     })
     assert verdict.patterns_found[0].pattern_number == 14
-    assert verdict.overall_pass is False
+
+
+def test_verdict_schema_rejects_missing_notes():
+    with pytest.raises(pydantic.ValidationError):
+        run_eval.Verdict.model_validate({
+            "patterns_found": [],
+            "meaning_preservation": 5,
+            "coverage": 5,
+            "naturalness": 5,
+        })
+
+
+def test_passes_derivation():
+    hit = run_eval.PatternHit(
+        pattern_number=14, pattern_name="Em/en dashes", evidence="x — y")
+
+    def verdict(patterns, meaning, coverage):
+        return run_eval.Verdict(
+            patterns_found=patterns,
+            meaning_preservation=meaning,
+            coverage=coverage,
+            naturalness=5,
+            notes="test",
+        )
+
+    assert run_eval.passes(verdict([hit], 5, 5)) is False
+    assert run_eval.passes(verdict([], 3, 5)) is False
+    assert run_eval.passes(verdict([], 5, 3)) is False
+    assert run_eval.passes(verdict([], 4, 4)) is True
 
 
 def test_fixtures_exist_and_nonempty():

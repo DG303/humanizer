@@ -34,8 +34,14 @@ class Verdict(BaseModel):
     meaning_preservation: int  # 1-5: core message intact
     coverage: int              # 1-5: rewrite covers everything the original covers
     naturalness: int           # 1-5: reads like a human wrote it
-    overall_pass: bool
     notes: str
+
+
+def passes(verdict: Verdict) -> bool:
+    """Pass rule derived from the judge's fields, not asked of the judge."""
+    return (not verdict.patterns_found
+            and verdict.meaning_preservation >= 4
+            and verdict.coverage >= 4)
 
 
 JUDGE_INSTRUCTIONS = """\
@@ -56,8 +62,6 @@ Grade the <rewrite> against the <original>:
   5 = full coverage; 1 = large sections missing.
 - naturalness (1-5): 5 = reads like an actual person wrote it, varied rhythm,
   no sterile "cleaned AI" flatness; 1 = obviously machine-flattened.
-- overall_pass: true only if patterns_found is empty AND
-  meaning_preservation >= 4 AND coverage >= 4.
 - notes: one short paragraph on the dominant failure mode, or "clean" if none.
 
 Be strict. A borderline pattern counts as found.
@@ -77,12 +81,19 @@ def humanize(client: anthropic.Anthropic, skill_body: str, fixture_text: str) ->
     resp = client.messages.create(
         model=MODEL,
         max_tokens=16000,
-        system=skill_body,
+        system=[{
+            "type": "text",
+            "text": skill_body,
+            "cache_control": {"type": "ephemeral"},
+        }],
         messages=[{
             "role": "user",
             "content": f"Humanize this text:\n\n{fixture_text}",
         }],
     )
+    if resp.stop_reason != "end_turn":
+        raise RuntimeError(
+            f"generation ended with stop_reason={resp.stop_reason!r}")
     return "".join(b.text for b in resp.content if b.type == "text")
 
 
@@ -91,8 +102,13 @@ def judge(client: anthropic.Anthropic, skill_body: str,
     resp = client.messages.parse(
         model=MODEL,
         max_tokens=8000,
-        system=(JUDGE_INSTRUCTIONS
-                + "\n<skill_document>\n" + skill_body + "\n</skill_document>"),
+        system=[{
+            "type": "text",
+            "text": (JUDGE_INSTRUCTIONS
+                     + "\n<skill_document>\n" + skill_body
+                     + "\n</skill_document>"),
+            "cache_control": {"type": "ephemeral"},
+        }],
         messages=[{
             "role": "user",
             "content": (f"<original>\n{original}\n</original>\n\n"
@@ -100,6 +116,11 @@ def judge(client: anthropic.Anthropic, skill_body: str,
         }],
         output_format=Verdict,
     )
+    if resp.parsed_output is None:
+        raise RuntimeError(
+            "judge output failed schema validation "
+            f"(stop_reason={resp.stop_reason!r}); likely truncation at "
+            "max_tokens or a refusal")
     return resp.parsed_output
 
 
@@ -117,28 +138,44 @@ def run(fixture_filter: str | None) -> int:
     failures = 0
     for fixture in fixtures:
         original = fixture.read_text()
-        print(f"== {fixture.name}: generating rewrite...")
-        rewrite = humanize(client, skill_body, original)
-        print(f"== {fixture.name}: judging...")
-        verdict = judge(client, skill_body, original, rewrite)
+        rewrite = None
+        out = RESULTS_DIR / f"{fixture.stem}.json"
+        try:
+            print(f"== {fixture.name}: generating rewrite...")
+            rewrite = humanize(client, skill_body, original)
+            print(f"== {fixture.name}: judging...")
+            verdict = judge(client, skill_body, original, rewrite)
+        except RuntimeError as exc:
+            result = {
+                "fixture": fixture.name,
+                "model": MODEL,
+                "rewrite": rewrite,
+                "verdict": None,
+                "error": str(exc),
+            }
+            out.write_text(json.dumps(result, indent=2))
+            print(f"   ERROR  {exc}")
+            failures += 1
+            continue
 
+        passed = passes(verdict)
         result = {
             "fixture": fixture.name,
             "model": MODEL,
             "rewrite": rewrite,
             "verdict": verdict.model_dump(),
+            "passed": passed,
         }
-        out = RESULTS_DIR / f"{fixture.stem}.json"
         out.write_text(json.dumps(result, indent=2))
 
-        status = "PASS" if verdict.overall_pass else "FAIL"
+        status = "PASS" if passed else "FAIL"
         leaked = ", ".join(
             f"#{p.pattern_number}" for p in verdict.patterns_found) or "none"
         print(f"   {status}  leaked patterns: {leaked}  "
               f"meaning={verdict.meaning_preservation} "
               f"coverage={verdict.coverage} "
               f"naturalness={verdict.naturalness}")
-        if not verdict.overall_pass:
+        if not passed:
             failures += 1
 
     print(f"\n{len(fixtures) - failures}/{len(fixtures)} fixtures passed. "
