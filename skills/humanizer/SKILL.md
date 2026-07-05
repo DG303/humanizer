@@ -725,7 +725,7 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 
 1. Read the input carefully and identify every instance of the patterns above.
 2. Write a **draft rewrite**. Check that it reads naturally aloud, varies sentence length, prefers specific details drawn from the original and simple constructions (is/are/has), and keeps the appropriate register.
-3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells.
+3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells. Check your own additions hardest: rewrites most often introduce negative parallelisms ("Not X. Not Y.", #9), staccato drama (#31), and runs of same-length sentences (#39) that were not in the original.
 4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see §14).
 
 Deliver ONLY the final rewrite, optionally followed by a short summary of changes. Never include the draft, the audit bullets, or labels like "Draft rewrite" in your output; steps 2-3 are internal. Start directly with the rewritten text - no preamble like "Here's the rewritten version:" and no closing commentary.
