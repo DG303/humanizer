@@ -1,0 +1,25 @@
+{
+  "fixture": "uniform-rhythm.md",
+  "model": "claude-sonnet-5",
+  "skill_path": "/Users/bensanson/code/public_skills/humanizer/skills/humanizer/SKILL.md",
+  "rewrite": "**Draft rewrite:**\n\n> The quarterly migration wrapped up early. The team documented every step along the way, and the new platform handles roughly twice the load the old one did. Stakeholders seemed genuinely happy with the results.\n>\n> The deployment pipeline checks things at each stage before they go out. The monitoring dashboard actually tells us something useful about how the system's behaving, and alerts fire fast enough to catch problems before they hit production. New engineers can get up to speed just by working through the docs portal.\n>\n> Still, these changes need more testing before I'd call them done. Gonna circle back on the staging stuff later, tests looked fine on my box tbh.\n\n**What makes the below so obviously AI generated?**\n- Paragraph 1 and paragraph 2 are still self-contained blocks with no link between them (interchangeable paragraphs, #40).\n- Paragraph 2 still reads as a parallel checklist (pipeline / dashboard / alerts / docs) even without the bolded headers, which is a leftover of the rule-of-three/inline-list pattern (#10, #16).\n- \"these changes need more testing before I'd call them done\" is a slightly stiff bridge into the casual sign-off, so the register shift isn't fully smoothed (#37).\n\n**Final rewrite:**\n\n> The quarterly migration wrapped up early, and the team documented every step along the way. The new platform handles roughly twice the load the old one did, which is probably why stakeholders seemed genuinely happy with how it turned out.\n>\n> That extra headroom is only useful if we can see what's happening with it. The deployment pipeline checks things at each stage before they go out, the dashboard actually tells us something useful about system behavior, and alerts fire fast enough that we can catch problems before they hit production. New engineers can get up to speed just by working through the docs portal instead of bugging the rest of us.\n>\n> None of that means we're done, though. I still want more testing on these changes before calling them solid. Gonna circle back on the staging stuff later, tests looked fine on my box tbh.\n\n**Summary of changes:** Removed filler and copula-avoidance phrasing (\"It is imperative to note,\" \"necessitates,\" \"provides comprehensive validation,\" \"delivers actionable insights,\" \"enables rapid detection,\" \"ensures seamless onboarding\"), cut promotional adjectives (\"comprehensive,\" \"actionable,\" \"rapid,\" \"seamless,\" \"considerable\"), broke up the uniform sentence-length pattern in both paragraphs, connected the two paragraphs with a causal link instead of leaving them as parallel blocks, and smoothed the transition into the casual sign-off so the whole thing reads as one voice instead of a formal report bolted onto a Slack message.",
+  "verdict": {
+    "patterns_found": [
+      {
+        "pattern_number": 7,
+        "pattern_name": "Overused \"AI Vocabulary\" Words",
+        "evidence": "the dashboard actually tells us something useful about system behavior"
+      },
+      {
+        "pattern_number": 10,
+        "pattern_name": "Rule of Three Overuse",
+        "evidence": "The deployment pipeline checks things at each stage before they go out, the dashboard actually tells us something useful about system behavior, and alerts fire fast enough that we can catch problems before they hit production."
+      }
+    ],
+    "meaning_preservation": 4,
+    "coverage": 5,
+    "naturalness": 4,
+    "notes": "The final rewrite successfully strips most of the original AI tells (copula avoidance, filler, promotional adjectives, register clash) and adds a genuine causal bridge between paragraphs, but it still compresses the four monitoring/pipeline claims into a single triplet-structured sentence that reads like a leftover rule-of-three list, and it retains the flagged AI-vocabulary word 'actually.' Minor invented color ('instead of bugging the rest of us') and hedges ('seemed,' 'probably') slightly soften factual claims from the original without changing their substance."
+  },
+  "passed": false
+}
