@@ -31,8 +31,8 @@ This measures stylistic tell density against the humanizer pattern catalog. It i
 3. Weigh hits:
    - Artifact patterns (34, 35, 36): 15 points each. These are near-definitive tool artifacts.
    - Structural patterns (37-40): 5 points each.
-   - Word/phrase and rhetorical patterns (1-12, 20-33, 41, 42): 4 points each.
-   - Formatting patterns (13-19): 3 points each.
+   - Word/phrase and rhetorical patterns (1-13, 20-33, 41, 42): 4 points each.
+   - Formatting patterns (14-19): 3 points each.
    Count each pattern once per text, regardless of hit count; note the hit count in the evidence line instead.
 4. Normalize: for texts under 150 words, halve the weight of any pattern with a single hit (short texts lack room for counter-evidence).
 5. Score = min(100, sum of weighted points).
@@ -55,4 +55,4 @@ If the user asks "which parts", quote each flagged span with enough surrounding 
 
 ## Signal grouping (for the narrative summary)
 
-When summarizing, group findings by signal family (taxonomy credit: harshaneel/humanize, MIT): word choice (7, 22-25), rhetorical scaffolding (1-6, 9, 10, 26-33, 41, 42), formatting fingerprints (13-19, 34-36), and structure/rhythm (37-40). One sentence per family that has hits.
+When summarizing, group findings by signal family (taxonomy credit: harshaneel/humanize, MIT): word choice (7, 8, 22-25), rhetorical scaffolding (1-6, 9-13, 20, 21, 26-33, 41, 42), formatting fingerprints (14-19, 34-36), and structure/rhythm (37-40). One sentence per family that has hits.
