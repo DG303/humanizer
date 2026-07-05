@@ -664,7 +664,7 @@ A paragraph that loses most of its words and reads better is the right outcome. 
 A clean human writer can hit several of the patterns above without any AI involvement. Before rewriting, sanity-check that you are not gutting legitimate prose. The following are *not* reliable indicators on their own:
 
 - **Perfect grammar and consistent style.** Many writers are professionals or have been edited. Polish does not equal AI.
-- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot. The tell in #37 is not register mixing in general but one sharp seam — stock formal AI vocabulary (stock formal vocabulary like 'imperative', 'necessitates') stapled into an otherwise consistent voice — not habitual code-switching throughout a document.
+- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot. The tell in #37 is not register mixing in general but one sharp seam — stock formal vocabulary ('imperative', 'necessitates') stapled into an otherwise consistent voice — not habitual code-switching throughout a document.
 - **"Bland" or "robotic" prose.** AI prose has *specific* tells. Generic dryness without those tells is just dry writing.
 - **Formal or academic vocabulary.** AI overuses *specific* fancy words (see §7), not all fancy words. Don't flatten "ostensibly" or "constituent" just because they sound brainy.
 - **Letter-style opening or closing on a comment.** Salutations and sign-offs predate ChatGPT by centuries.
