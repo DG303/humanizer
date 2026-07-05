@@ -71,7 +71,7 @@ If the user names a profile (e.g. "humanize this, technical voice"), apply it du
 
 Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as obvious as slop. Good writing has a human behind it.
 
-**Apply this section only when the content and the author's voice call for it** - blog posts, essays, opinion, personal writing. For encyclopedic, technical, legal, or reference text, neutral and plain *is* the correct human voice; don't inject opinions or first person there.
+**Apply this section only when the content and the author's voice call for it** - blog posts, essays, opinion, personal writing. For encyclopedic, technical, legal, or reference text, neutral and plain *is* the correct human voice; don't inject opinions or first person there. Voice comes from rhythm, word choice, and structure, never from invented content: do not fabricate a narrator, first-person experiences, events, prices, dates, or sensory details absent from the original. If the original is impersonal, the rewrite stays impersonal.
 
 ### Signs of soulless writing (even if technically "clean"):
 - Every sentence is the same length and structure
@@ -161,6 +161,8 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 **After:**
 > The Haolai River supports several endemic fish species, according to a 2019 survey by the Chinese Academy of Sciences.
+
+Rewording one vague attribution into another ("several industry publications" becomes "a few trade publications") is not a fix. Name the source or cut the claim.
 
 
 ### 6. Outline-like "Challenges and Future Prospects" Sections
@@ -726,7 +728,7 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells.
 4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see §14).
 
-Deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optionally) a short summary of changes.
+Deliver ONLY the final rewrite, optionally followed by a short summary of changes. Never include the draft, the audit bullets, or labels like "Draft rewrite" in your output; steps 2-3 are internal.
 
 ### Modes
 
