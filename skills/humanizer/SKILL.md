@@ -1,6 +1,6 @@
 ---
 name: humanizer
-version: 2.8.2
+version: 3.0.0
 description: |
   Remove signs of AI-generated writing from text. Use when editing or reviewing
   text to make it sound more natural and human-written. Based on Wikipedia's
@@ -8,6 +8,7 @@ description: |
   inflated symbolism, promotional language, superficial -ing analyses, vague
   attributions, em dash overuse, rule of three, AI vocabulary words, passive
   voice, negative parallelisms, and filler phrases.
+  Companion skill ai-check scores text without editing.
 license: MIT
 compatibility: any-agent
 allowed-tools:
@@ -57,21 +58,13 @@ If the user provides a writing sample (their own previous writing), analyze it b
 
 ### Named voice profiles
 
-If the user names a profile (e.g. "humanize this, technical voice"), apply it
-during the rewrite. If they provide a writing sample AND a profile, the sample
-wins. If neither is given, use neutral. Profiles adjust register only — they
-never add, remove, or reorder the numbered patterns below.
+If the user names a profile (e.g. "humanize this, technical voice"), apply it during the rewrite. If they provide a writing sample AND a profile, the sample wins. If neither is given, use neutral. Profiles adjust register only — they never add, remove, or reorder the numbered patterns below.
 
-- **neutral** (default): today's behavior. Fix patterns, preserve the
-  original's register.
-- **technical**: precise nouns, domain jargon allowed, short declaratives,
-  numbers kept exact, zero metaphor.
-- **casual**: contractions, fragments allowed, second person fine, loosely
-  conversational; still no slang the author didn't use.
-- **academic**: no contractions, claims scoped carefully (real hedges tied to
-  evidence, not filler hedges), citations and qualifiers preserved.
-- **executive**: conclusion first, quantified impact, short paragraphs,
-  action verbs, minimal hedging.
+- **neutral** (default): the skill's standard behavior. Fix patterns, preserve the original's register (the PERSONALITY AND SOUL section still applies as usual).
+- **technical**: precise nouns, domain jargon allowed, short declaratives, numbers kept exact, zero metaphor.
+- **casual**: contractions, fragments allowed, second person fine, loosely conversational; still no slang the author didn't use.
+- **academic**: no contractions, claims scoped carefully (real hedges tied to evidence, not filler hedges), citations and qualifiers preserved.
+- **executive**: conclusion first, quantified impact, short paragraphs, action verbs, minimal hedging.
 
 
 ## PERSONALITY AND SOUL
