@@ -612,7 +612,7 @@ For a run of short, clipped fragments, see #31 (staccato drama) instead — this
 
 ### 40. Interchangeable Paragraphs
 
-**Signs to watch:** swap two body paragraphs; if nothing breaks, they're parallel blocks, not an argument
+**Signs to watch:** swap two body paragraphs; if nothing breaks, they're parallel blocks, not an argument. Concrete check: does any sentence in paragraph N+1 reuse a noun, number, or claim introduced in paragraph N (a back-referring pronoun, a repeated term, an explicit causal link)? If not, it's a candidate.
 
 **Problem:** LLMs emit self-contained mini-essays stacked in sequence. Human arguments accumulate: paragraph N+1 leans on something concrete established in paragraph N.
 
@@ -628,11 +628,12 @@ For a run of short, clipped fragments, see #31 (staccato drama) instead — this
 
 Make each paragraph reference, extend, or complicate the one before it. Build the connection from claims already in the draft or from the author's knowledge — never invent facts to glue paragraphs together. If two paragraphs are truly interchangeable, merge or cut.
 
+
 ### 41. "Whether" Paragraph Closers
 
 **Phrases to watch:** Whether you're..., Whether they..., Whether it's... (as the final sentence of a paragraph)
 
-**Problem:** Paragraphs that end by restating their own scope as a hedged summary, mimicking SEO section structure. The paragraph should end on its strongest specific point.
+**Problem:** Paragraphs that end by restating their own scope as a hedged summary, mimicking SEO section structure. The paragraph should end on its strongest specific point. Overlaps #25 when the hedge is also upbeat — #25 covers uplifting vagueness anywhere, #41 is the narrower structural tell of restating scope via 'whether'; flag under both when both apply.
 
 **Before:**
 > The library supports batching, retries, and connection pooling. Whether you're building a small script or a large distributed system, it has the tools you need.
@@ -642,11 +643,12 @@ Make each paragraph reference, extend, or complicate the one before it. Build th
 
 Cut the closer. If the author has a concrete payoff to end on, use it — never invent one.
 
+
 ### 42. Low Information Density (Treadmill Writing)
 
 **Phrases to watch:** In other words, Put simply, To put it another way, Essentially, That is to say (mid-paragraph, restating rather than advancing)
 
-**Problem:** A paragraph makes its point in sentence one, then paraphrases itself for three more sentences. Humans advance; models circle. Apply the test sentence by sentence: what is actually new here?
+**Problem:** A paragraph makes its point in sentence one, then paraphrases itself for three more sentences. Humans advance; models circle. Apply the test sentence by sentence: what is actually new here? Distinct from #23: that pattern trims a wordy phrase in place; this one cuts whole restating sentences because they add nothing new.
 
 **Before:**
 > Code review catches defects before they reach production. In other words, reviewing code helps find bugs early. This early detection means problems are identified before deployment. Essentially, review is a pre-production quality gate.
@@ -678,6 +680,9 @@ A clean human writer can hit several of the patterns above without any AI involv
 - **Correct, complex formatting.** Visual editors and templates produce clean output without any AI.
 - **Secondhand text.** Do not rewrite watched phrases inside quotations, titles, proper names, or examples where the phrase is being discussed rather than used.
 - **Citation and reference-link brackets.** `[1]`, `[citation needed]`, `[Author, Year]`, and Markdown reference links (`[text][1]`) are ordinary citation/link syntax — only flag brackets that contain instructional filler (`[insert X]`, `[Your Name]`) or literal tool tokens (`citeturn...`, `oai_citation`, `contentReference[oaicite:...]`).
+- **Independent reference entries.** API/parameter docs, glossary items, and FAQ answers are legitimately interchangeable — they're meant to be looked up individually, not read as a connected argument. Don't flag #40 there.
+- **Deliberate rhetorical parallelism.** A "whether..." clause with concrete, specific alternatives (not a generic hedge) is a rhetorical device, not padding — flag #41 only when it adds no new information.
+- **Labeled summaries.** Abstracts, TL;DRs, and executive summaries are supposed to restate the body — don't flag #42 inside a section whose stated purpose is restatement.
 
 When in doubt, look for **clusters** of tells, not isolated ones. A single em dash means nothing; em dashes plus rule-of-three plus *vibrant tapestry* plus a "Conclusion" section is a confession.
 
