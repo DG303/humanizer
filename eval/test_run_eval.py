@@ -86,6 +86,6 @@ def test_run_records_skill_path_in_results(tmp_path, monkeypatch):
 
 def test_fixtures_exist_and_nonempty():
     fixtures = sorted((Path(__file__).parent / "fixtures").glob("*.md"))
-    assert len(fixtures) >= 3
+    assert len(fixtures) >= 5
     for f in fixtures:
         assert len(f.read_text().strip()) > 200, f.name
