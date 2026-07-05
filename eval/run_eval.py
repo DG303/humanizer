@@ -21,6 +21,7 @@ EVAL_DIR = Path(__file__).resolve().parent
 ROOT = EVAL_DIR.parent
 FIXTURES_DIR = EVAL_DIR / "fixtures"
 RESULTS_DIR = EVAL_DIR / "results" / "latest"
+DEFAULT_SKILL_PATH = ROOT / "skills" / "humanizer" / "SKILL.md"
 
 
 class PatternHit(BaseModel):
@@ -68,9 +69,9 @@ Be strict. A borderline pattern counts as found.
 """
 
 
-def load_skill_body() -> str:
-    """Return SKILL.md content with the YAML frontmatter stripped."""
-    text = (ROOT / "SKILL.md").read_text()
+def load_skill_body(skill_path: Path) -> str:
+    """Return skill content with the YAML frontmatter stripped."""
+    text = skill_path.read_text()
     if text.startswith("---"):
         end = text.index("\n---", 3)
         return text[end + 4:].lstrip("\n")
@@ -124,9 +125,9 @@ def judge(client: anthropic.Anthropic, skill_body: str,
     return resp.parsed_output
 
 
-def run(fixture_filter: str | None) -> int:
+def run(fixture_filter: str | None, skill_path: Path) -> int:
     client = anthropic.Anthropic()
-    skill_body = load_skill_body()
+    skill_body = load_skill_body(skill_path)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     fixtures = sorted(FIXTURES_DIR.glob("*.md"))
@@ -186,5 +187,7 @@ def run(fixture_filter: str | None) -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixture", help="substring filter on fixture filename")
+    parser.add_argument("--skill-path", type=Path, default=DEFAULT_SKILL_PATH,
+                        help="SKILL.md to evaluate (default: skills/humanizer/SKILL.md)")
     args = parser.parse_args()
-    raise SystemExit(1 if run(args.fixture) else 0)
+    raise SystemExit(1 if run(args.fixture, args.skill_path) else 0)

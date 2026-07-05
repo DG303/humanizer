@@ -45,7 +45,7 @@ The skill is then invoked as `/humanizer:humanizer`.
 
 ### Manual
 
-Any agent harness can use the skill directly because the runtime artifact is `SKILL.md`. Install it wherever your harness expects skill directories, or copy `SKILL.md` into an existing skill folder.
+Any agent harness can use the skill directly because the runtime artifact is `SKILL.md`. Install it wherever your harness expects skill directories, or copy `skills/humanizer/SKILL.md` into an existing skill folder.
 
 For example:
 
@@ -57,7 +57,7 @@ Or, if you already have this repo cloned:
 
 ```bash
 mkdir -p /path/to/your/skills/humanizer
-cp SKILL.md /path/to/your/skills/humanizer/
+cp skills/humanizer/SKILL.md /path/to/your/skills/humanizer/
 ```
 
 ## Usage
