@@ -55,6 +55,24 @@ If the user provides a writing sample (their own previous writing), analyze it b
 - Inline: "Humanize this text. Here's a sample of my writing for voice matching: [sample]"
 - File: "Humanize this text. Use my writing style from [file path] as a reference."
 
+### Named voice profiles
+
+If the user names a profile (e.g. "humanize this, technical voice"), apply it
+during the rewrite. If they provide a writing sample AND a profile, the sample
+wins. If neither is given, use neutral. Profiles adjust register only — they
+never add, remove, or reorder the numbered patterns below.
+
+- **neutral** (default): today's behavior. Fix patterns, preserve the
+  original's register.
+- **technical**: precise nouns, domain jargon allowed, short declaratives,
+  numbers kept exact, zero metaphor.
+- **casual**: contractions, fragments allowed, second person fine, loosely
+  conversational; still no slang the author didn't use.
+- **academic**: no contractions, claims scoped carefully (real hedges tied to
+  evidence, not filler hedges), citations and qualifiers preserved.
+- **executive**: conclusion first, quantified impact, short paragraphs,
+  action verbs, minimal hedging.
+
 
 ## PERSONALITY AND SOUL
 
@@ -279,7 +297,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 ### 15. Overuse of Boldface
 
-**Signs to watch:** patternless mid-sentence bolding of 1-4 word spans, **markdown bold** in contexts that don't render markdown (emails, plain-text posts)
+**Signs to watch:** patternless mid-sentence bolding of 1-4 word spans, `**markdown bold**` in contexts that don't render markdown (emails, plain-text posts)
 
 **Problem:** AI chatbots emphasize phrases in boldface mechanically.
 
