@@ -738,7 +738,7 @@ Deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optiona
 ### Modes
 
 - **rewrite** (default): fix every detected pattern and output the rewritten text, following the output rules above.
-- **detect**: when the user asks for a report, a score, or "don't change it" — output only a findings list: each hit as `#N pattern name: "quoted evidence"`, grouped in catalog order. Change nothing. For a numeric score, use the ai-check skill.
+- **detect**: when the user asks for a report, a score, or "don't change it" — output only a findings list: each hit as `#N pattern name: "quoted evidence"`, grouped in catalog order. Change nothing. For a numeric score, use the ai-check skill if it is installed; otherwise say this skill reports findings, not scores, and give the findings list. Skip steps 2-4 above.
 
 ### Iterate (bounded self-check)
 
