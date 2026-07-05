@@ -2,3 +2,4 @@ eval/.venv/
 eval/results/latest/
 __pycache__/
 PLAN.md
+.pytest_cache/
