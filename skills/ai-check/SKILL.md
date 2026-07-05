@@ -26,7 +26,7 @@ This measures stylistic tell density against the humanizer pattern catalog. It i
 
 ## Procedure
 
-1. Read the numbered pattern catalog in the humanizer skill (the humanizer skill installed alongside this one — in this repo at `skills/humanizer/SKILL.md` — patterns 1-42). If unavailable in this installation, state so and stop.
+1. Read the numbered pattern catalog (patterns 1-42) in the companion humanizer skill, installed alongside this one (in this repo at `skills/humanizer/SKILL.md`). If unavailable in this installation, state so and stop.
 2. Scan the text once per pattern group. Record every hit: pattern number, pattern name, verbatim quoted evidence (the shortest span that shows the tell). Honor the humanizer catalog's DETECTION GUIDANCE section, including its "What NOT to flag" list.
 3. Weigh hits:
    - Artifact patterns (34, 35, 36): 15 points each. These are near-definitive tool artifacts.
