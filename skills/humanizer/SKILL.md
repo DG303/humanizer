@@ -1,6 +1,6 @@
 ---
 name: humanizer
-version: 2.8.2
+version: 3.0.0
 description: |
   Remove signs of AI-generated writing from text. Use when editing or reviewing
   text to make it sound more natural and human-written. Based on Wikipedia's
@@ -8,6 +8,7 @@ description: |
   inflated symbolism, promotional language, superficial -ing analyses, vague
   attributions, em dash overuse, rule of three, AI vocabulary words, passive
   voice, negative parallelisms, and filler phrases.
+  Companion skill ai-check scores text without editing.
 license: MIT
 compatibility: any-agent
 allowed-tools:
@@ -29,7 +30,7 @@ When given text to humanize:
 
 1. **Identify AI patterns** - Scan for the patterns listed below.
 2. **Rewrite, don't delete** - Replace AI-isms with natural alternatives, and cover everything the original covers. If the original has five paragraphs, the rewrite has five paragraphs.
-3. **Preserve meaning** - Keep the core message intact.
+3. **Preserve meaning** - Keep the core message intact. Hard rule: never invent facts, events, experiences, names, numbers, or quotes absent from the original, in any mode or voice. An impersonal original stays impersonal - do not add a narrator. When the original is vague and you have no source for a specific, trim the vague claim or leave it as is: a manufactured specific (an invented number, standard, or anecdote) is worse than a vague sentence, and so is a "swap in the real number" placeholder.
 4. **Match the voice** - Fit the intended tone (formal, casual, technical). Add personality only when the content and the author's voice call for it (see PERSONALITY AND SOUL).
 
 The draft → audit → final loop and the deliverable are defined under Process and Output, below.
@@ -55,12 +56,22 @@ If the user provides a writing sample (their own previous writing), analyze it b
 - Inline: "Humanize this text. Here's a sample of my writing for voice matching: [sample]"
 - File: "Humanize this text. Use my writing style from [file path] as a reference."
 
+### Named voice profiles
+
+If the user names a profile (e.g. "humanize this, technical voice"), apply it during the rewrite. If they provide a writing sample AND a profile, the sample wins. If neither is given, use neutral. Profiles adjust register only — they never add, remove, or reorder the numbered patterns below.
+
+- **neutral** (default): the skill's standard behavior. Fix patterns, preserve the original's register (the PERSONALITY AND SOUL section still applies as usual).
+- **technical**: precise nouns, domain jargon allowed, short declaratives, numbers kept exact, zero metaphor.
+- **casual**: contractions, fragments allowed, second person fine, loosely conversational; still no slang the author didn't use.
+- **academic**: no contractions, claims scoped carefully (real hedges tied to evidence, not filler hedges), citations and qualifiers preserved.
+- **executive**: conclusion first, quantified impact, short paragraphs, action verbs, minimal hedging.
+
 
 ## PERSONALITY AND SOUL
 
 Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as obvious as slop. Good writing has a human behind it.
 
-**Apply this section only when the content and the author's voice call for it** - blog posts, essays, opinion, personal writing. For encyclopedic, technical, legal, or reference text, neutral and plain *is* the correct human voice; don't inject opinions or first person there.
+**Apply this section only when the content and the author's voice call for it** - blog posts, essays, opinion, personal writing. For encyclopedic, technical, legal, or reference text, neutral and plain *is* the correct human voice; don't inject opinions or first person there. Voice comes from rhythm, word choice, and structure, never from invented content: do not fabricate a narrator, first-person experiences, events, prices, dates, or sensory details absent from the original. If the original is impersonal, the rewrite stays impersonal.
 
 ### Signs of soulless writing (even if technically "clean"):
 - Every sentence is the same length and structure
@@ -89,7 +100,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 1. Undue Emphasis on Significance, Legacy, and Broader Trends
 
-**Words to watch:** stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted
+**Words to watch:** stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted, speaks to, embodies, is a symbol of
 
 **Problem:** LLM writing puffs up importance by adding statements about how arbitrary aspects represent or contribute to a broader topic.
 
@@ -150,6 +161,8 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 **After:**
 > The Haolai River supports several endemic fish species, according to a 2019 survey by the Chinese Academy of Sciences.
+
+Rewording one vague attribution into another ("several industry publications" becomes "a few trade publications") is not a fix. Name the source or cut the claim.
 
 
 ### 6. Outline-like "Challenges and Future Prospects" Sections
@@ -223,6 +236,8 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 11. Elegant Variation (Synonym Cycling)
 
+**Signs to watch:** cycling entire noun phrases for one referent (the artist → the visionary creator → the non-conformist painter)
+
 **Problem:** AI has repetition-penalty code causing excessive synonym substitution.
 
 **Before:**
@@ -276,6 +291,8 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 
 
 ### 15. Overuse of Boldface
+
+**Signs to watch:** patternless mid-sentence bolding of 1-4 word spans, `**markdown bold**` in contexts that don't render markdown (emails, plain-text posts)
 
 **Problem:** AI chatbots emphasize phrases in boldface mechanically.
 
@@ -382,6 +399,8 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 ## FILLER AND HEDGING
 
 ### 23. Filler Phrases
+
+**Phrases to watch:** it should be noted that, it is essential to, in the context of, the implementation of
 
 **Before → After:**
 - "In order to achieve this goal" → "To achieve this"
@@ -520,6 +539,145 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 > Whether it's worth the price depends on how often you'll use it.
 
 
+## ARTIFACT PATTERNS
+
+### 34. Placeholder Text and Template Leftovers
+
+**Words to watch:** [Your Name], [Company], [insert X here], [describe the specific section], 20XX, YYYY-MM-DD (as stand-in values in prose, not when documenting a date format), <!-- add if available -->, Lorem ipsum
+
+**Problem:** LLMs generate fill-in-the-blank scaffolding, and drafts ship with the blanks still in them. A surviving placeholder is a near-certain tell and an embarrassing one.
+
+**Before:**
+> Thank you for your interest in [Company Name]. Our team of [number] experts has been serving the [industry] sector since [year].
+
+**After:**
+> Thank you for your interest in Acme Robotics. Our team of twelve engineers has built warehouse automation since 2014.
+
+If the real value is unknown, delete the sentence rather than leaving the bracket.
+
+
+### 35. Chatbot Citation and Markup Artifacts
+
+**Words to watch:** citeturn0search0, contentReference[oaicite:...], oai_citation, [attached_file:1], grok_card, dangling footnote characters that link to nothing
+
+**Problem:** Copy-pasting from chat interfaces preserves internal citation tokens and reference markup that render as gibberish outside the chat window.
+
+**Before:**
+> The framework was released in 2019 and quickly gained enterprise adoption citeturn0search2.
+
+**After:**
+> The framework was released in 2019 and quickly gained enterprise adoption.
+
+Delete the token. If the citation mattered, replace it with a real reference you can verify — never an invented one.
+
+
+### 36. AI-Tool URL Tracking Parameters
+
+**Words to watch:** utm_source=chatgpt.com, utm_source=openai, utm_source=copilot.com, referrer=grok.com
+
+**Problem:** Some chat tools append tracking parameters to URLs they generate. Leaving them in links a document directly to the tool that wrote it.
+
+**Before:**
+> See the announcement (https://example.com/blog/launch?utm_source=chatgpt.com) for details.
+
+**After:**
+> See the announcement (https://example.com/blog/launch) for details.
+
+
+## RHYTHM AND REGISTER PATTERNS
+
+### 37. Sudden Register Shift
+
+**Signs to watch:** a paragraph of polished formal prose adjacent to casual text with typos, or American spellings appearing mid-document in British-English text
+
+**Problem:** Mixed human-and-AI documents alternate between two voices: the model's flawless formal register and the author's natural one. The seam is the tell, not either voice alone.
+
+**Before:**
+> gonna push the fix tonight, tests are green on my box. It is imperative to note, however, that the deployment pipeline necessitates comprehensive validation prior to production release.
+
+**After:**
+> gonna push the fix tonight, tests are green on my box. still want to test more before we ship it though.
+
+Rewrite the out-of-register portion to match the document's dominant voice, not the other way around.
+
+
+### 38. Question-Format Headings
+
+**Words to watch:** What makes X unique?, Why is Y important?, How does Z work?
+
+**Problem:** Models trained on FAQ and SEO content default to question headings. Human editors of long-form prose rarely do.
+
+**Before:**
+> ## Why is connection pooling important?
+
+**After:**
+> ## Connection pooling
+
+
+### 39. Uniform Sentence Length
+
+**Signs to watch:** count words per sentence; three or more consecutive sentences within a few words of the same length is the signal
+
+**Problem:** LLM output converges on statistically average sentences, usually 15–25 words each. Human writing swings between three-word punches and forty-word runs.
+
+**Before:**
+> The migration finished ahead of schedule last quarter. The team documented every step of the process. The new system handles twice the previous load. The stakeholders expressed satisfaction with the results.
+
+**After:**
+> The migration finished early. The team documented every step, and the new system now handles twice the load it did before the cutover. Stakeholders were satisfied with the results.
+
+For a run of short, clipped fragments, see #31 (staccato drama) instead — this pattern targets uniform mid-length sentences, not short ones.
+
+
+### 40. Interchangeable Paragraphs
+
+**Signs to watch:** swap two body paragraphs; if nothing breaks, they're parallel blocks, not an argument. Concrete check: does any sentence in paragraph N+1 reuse a noun, number, or claim introduced in paragraph N (a back-referring pronoun, a repeated term, an explicit causal link)? If not, it's a candidate.
+
+**Problem:** LLMs emit self-contained mini-essays stacked in sequence. Human arguments accumulate: paragraph N+1 leans on something concrete established in paragraph N.
+
+**Before:**
+> Caching improves response times by storing frequent results. It reduces database load significantly.
+>
+> Monitoring provides visibility into system behavior. It helps teams detect issues early.
+
+**After:**
+> Caching improves response times by storing frequent results and cuts database load.
+>
+> That load reduction only helps if you can see it working: monitoring gives teams the visibility to catch issues in the cache layer early.
+
+Make each paragraph reference, extend, or complicate the one before it. Build the connection from claims already in the draft or from the author's knowledge — never invent facts to glue paragraphs together. If two paragraphs are truly interchangeable, merge or cut.
+
+
+### 41. "Whether" Paragraph Closers
+
+**Phrases to watch:** Whether you're..., Whether they..., Whether it's... (as the final sentence of a paragraph)
+
+**Problem:** Paragraphs that end by restating their own scope as a hedged summary, mimicking SEO section structure. The paragraph should end on its strongest specific point. Overlaps #25 when the hedge is also upbeat — #25 covers uplifting vagueness anywhere, #41 is the narrower structural tell of restating scope via 'whether'; flag under both when both apply.
+
+**Before:**
+> The library supports batching, retries, and connection pooling. Whether you're building a small script or a large distributed system, it has the tools you need.
+
+**After:**
+> The library supports batching, retries, and connection pooling.
+
+Cut the closer. If the author has a concrete payoff to end on, use it — never invent one.
+
+
+### 42. Low Information Density (Treadmill Writing)
+
+**Phrases to watch:** In other words, Put simply, To put it another way, Essentially, That is to say (mid-paragraph, restating rather than advancing)
+
+**Problem:** A paragraph makes its point in sentence one, then paraphrases itself for three more sentences. Humans advance; models circle. Apply the test sentence by sentence: what is actually new here? Distinct from #23: that pattern trims a wordy phrase in place; this one cuts whole restating sentences because they add nothing new.
+
+**Before:**
+> Code review catches defects before they reach production. In other words, reviewing code helps find bugs early. This early detection means problems are identified before deployment. Essentially, review is a pre-production quality gate.
+
+**After:**
+> Code review catches defects before they reach production.
+
+A paragraph that loses most of its words and reads better is the right outcome. Replace the deleted restatements with new facts only if the author has them.
+
+
 ## DETECTION GUIDANCE
 
 ### What NOT to flag (false positives)
@@ -527,7 +685,7 @@ Before returning the final rewrite, scan it for `—` and `–`. Any hit means t
 A clean human writer can hit several of the patterns above without any AI involvement. Before rewriting, sanity-check that you are not gutting legitimate prose. The following are *not* reliable indicators on their own:
 
 - **Perfect grammar and consistent style.** Many writers are professionals or have been edited. Polish does not equal AI.
-- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot.
+- **Mixed casual and formal registers.** This often signals a person in a technical field, a young writer, or someone with neurodivergent prose habits — not a chatbot. The tell in #37 is not register mixing in general but one sharp seam — stock formal vocabulary ('imperative', 'necessitates') stapled into an otherwise consistent voice — not habitual code-switching throughout a document.
 - **"Bland" or "robotic" prose.** AI prose has *specific* tells. Generic dryness without those tells is just dry writing.
 - **Formal or academic vocabulary.** AI overuses *specific* fancy words (see §7), not all fancy words. Don't flatten "ostensibly" or "constituent" just because they sound brainy.
 - **Letter-style opening or closing on a comment.** Salutations and sign-offs predate ChatGPT by centuries.
@@ -535,10 +693,15 @@ A clean human writer can hit several of the patterns above without any AI involv
 - **Curly quotes alone.** macOS, Word, Google Docs, and most CMSes auto-curl by default. Curly quotes only count when stacked with other tells.
 - **Em dashes alone.** Many editors and journalists use them often. Em dashes are evidence only when paired with formulaic sales-y rhythm.
 - **One short emphatic sentence.** Humans use clipped sentences to land a point. Flag staccato drama only when several short fragments appear in a row and inflate the tone.
+- **Legitimately uniform prose.** Legal clauses, technical specs, glossary entries, and deliberately flat quoted dialogue can be uniform in length by genre convention, not by AI default.
 - **"Honestly" or "look" mid-sentence.** These are ordinary in casual writing. The tell is the standalone theatrical opener, not the word itself.
 - **Unsourced claims.** Most of the web is unsourced. Lack of citations doesn't prove anything.
 - **Correct, complex formatting.** Visual editors and templates produce clean output without any AI.
 - **Secondhand text.** Do not rewrite watched phrases inside quotations, titles, proper names, or examples where the phrase is being discussed rather than used.
+- **Citation and reference-link brackets.** `[1]`, `[citation needed]`, `[Author, Year]`, and Markdown reference links (`[text][1]`) are ordinary citation/link syntax — only flag brackets that contain instructional filler (`[insert X]`, `[Your Name]`) or literal tool tokens (`citeturn...`, `oai_citation`, `contentReference[oaicite:...]`).
+- **Independent reference entries.** API/parameter docs, glossary items, and FAQ answers are legitimately interchangeable — they're meant to be looked up individually, not read as a connected argument. Don't flag #40 there.
+- **Deliberate rhetorical parallelism.** A "whether..." clause with concrete, specific alternatives (not a generic hedge) is a rhetorical device, not padding — flag #41 only when it adds no new information.
+- **Labeled summaries.** Abstracts, TL;DRs, and executive summaries are supposed to restate the body — don't flag #42 inside a section whose stated purpose is restatement.
 
 When in doubt, look for **clusters** of tells, not isolated ones. A single em dash means nothing; em dashes plus rule-of-three plus *vibrant tapestry* plus a "Conclusion" section is a confession.
 
@@ -561,14 +724,28 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 ## Process and Output
 
 1. Read the input carefully and identify every instance of the patterns above.
-2. Write a **draft rewrite**. Check that it reads naturally aloud, varies sentence length, prefers specific details and simple constructions (is/are/has), and keeps the appropriate register.
-3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells.
+2. Write a **draft rewrite**. Check that it reads naturally aloud, varies sentence length, prefers specific details drawn from the original and simple constructions (is/are/has), and keeps the appropriate register.
+3. Ask: **"What makes the below so obviously AI generated?"** Answer briefly with any remaining tells. Check your own additions hardest: rewrites most often introduce negative parallelisms ("Not X. Not Y.", #9), staccato drama (#31), and runs of same-length sentences (#39) that were not in the original.
 4. Revise into a **final rewrite** that addresses them and contains no em or en dashes (see §14).
 
-Deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optionally) a short summary of changes.
+Deliver ONLY the final rewrite, optionally followed by a short summary of changes. Never include the draft, the audit bullets, or labels like "Draft rewrite" in your output; steps 2-3 are internal. Start directly with the rewritten text - no preamble like "Here's the rewritten version:" and no closing commentary.
+
+### Modes
+
+- **rewrite** (default): fix every detected pattern and output the rewritten text, following the output rules above.
+- **detect**: when the user asks for a report, a score, or "don't change it" — output only a findings list: each hit as `#N pattern name: "quoted evidence"`, grouped in catalog order. Change nothing. For a numeric score, use the ai-check skill if it is installed; otherwise say this skill reports findings, not scores, and give the findings list. Skip steps 2-4 above.
+
+### Iterate (bounded self-check)
+
+After a rewrite, re-scan your own output against the full pattern list. If any pattern survives, do ONE repair pass targeting only the surviving hits. Hard limits:
+
+- Maximum two passes total (the initial rewrite plus one repair). Never loop further.
+- If the repair pass would change more than roughly 30% of the words, stop and report the surviving patterns instead — over-editing destroys voice, and a flagged leftover beats a mangled paragraph.
 
 
 ## Full Example
+
+(The original below is already first-person, so the rewrite keeps that voice. When a source has no narrator, the rewrite must not invent one.)
 
 **Before (AI-sounding):**
 > I recently spent five unforgettable days in Lisbon, and let me tell you — this city completely stole my heart. From the moment I arrived, I knew I was somewhere truly special.

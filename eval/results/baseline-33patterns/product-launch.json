@@ -1,0 +1,20 @@
+{
+  "fixture": "product-launch.md",
+  "model": "claude-sonnet-5",
+  "skill_path": "/Users/bensanson/code/public_skills/humanizer/skills/humanizer/SKILL.md",
+  "rewrite": "**Draft rewrite:**\n\nSyncFlow 2.0 connects natively to more than 40 other tools, so teams don't have to manually shuffle data between apps to keep their workflows running.\n\nIts sync engine updates changes in real time, which matters most when several people are editing the same project at once and the tool needs to keep up without lagging.\n\nData is encrypted end to end, covering everything from individual files to full organizational accounts.\n\nSyncFlow 2.0 is a substantial update. If you want details on any of these features, they're covered in the docs.\n\n**What makes the above still sound AI generated?**\n- \"So teams don't have to manually shuffle data\" is a slightly canned transition, and the piece as a whole reads like generic product copy with no real opinion or texture.\n- Three short, evenly-paced paragraphs each doing one feature in isolation still has a bit of a listicle feel.\n- \"They're covered in the docs\" is a flat, safe closer rather than anything specific.\n\n**Final rewrite:**\n\nSyncFlow 2.0 connects to more than 40 other tools out of the box. That's the part that actually saves time: no more exporting a spreadsheet from one app just to import it into another.\n\nThe bigger change is the sync engine. Edits now show up for everyone in real time, even with a full team working the same project at once, and it doesn't choke under load the way the old version sometimes did.\n\nSecurity got an upgrade too. Data is encrypted end to end, whether it's a single file or the whole account.\n\nNone of this is flashy, but together it adds up to a real upgrade rather than a coat of paint. Full feature breakdowns are in the docs if you want to dig further.\n\n**Changes made:** Cut the \"let's dive in\" opener, turned the bolded mini-headers into plain paragraphs, removed buzzwords (\"best-in-class,\" \"cutting-edge,\" \"mission-critical,\" \"industry-leading,\" \"landscape\"), fixed copula avoidance (\"boasts,\" \"serves as the backbone\"), dropped the \"Additionally\" transition and the -ing tacked-on clauses, replaced the \"isn't just X, it's Y\" construction, removed the em dash, and cut the chatbot sign-off (\"We hope this helps! Let us know...\").",
+  "verdict": {
+    "patterns_found": [
+      {
+        "pattern_number": 32,
+        "pattern_name": "Aphorism Formulas",
+        "evidence": "None of this is flashy, but together it adds up to a real upgrade rather than a coat of paint."
+      }
+    ],
+    "meaning_preservation": 4,
+    "coverage": 4,
+    "naturalness": 5,
+    "notes": "The final rewrite is largely clean of AI tells and reads with genuine rhythm and voice, but it introduces a mild aphorism-style closing line ('a real upgrade rather than a coat of paint') that echoes the banned X-is-not-Y-but-Z formula, and it invents a minor unstated detail (implying the old version 'choked under load') that isn't present in the source, slightly denting meaning fidelity. Coverage is close but compresses five original paragraphs into four, folding the intro into the first feature."
+  },
+  "passed": false
+}

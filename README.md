@@ -2,6 +2,8 @@
 
 A portable agent skill that removes signs of AI-generated writing from text, making it sound more natural and human. It is plain Markdown, so it can run in any harness that supports skill-style instructions.
 
+This is a fork of [blader/humanizer](https://github.com/blader/humanizer) that adds an LLM-judge eval harness and eval-driven prompt improvements.
+
 ## Installation
 
 ### Skills CLI
@@ -9,7 +11,7 @@ A portable agent skill that removes signs of AI-generated writing from text, mak
 Install with the cross-agent skills CLI:
 
 ```bash
-npx skills add blader/humanizer
+npx skills add DG303/humanizer
 ```
 
 Update an existing install:
@@ -21,13 +23,13 @@ npx skills update humanizer
 To install into every supported agent harness:
 
 ```bash
-npx skills add blader/humanizer --agent '*'
+npx skills add DG303/humanizer --agent '*'
 ```
 
 To target one configured harness, pass its agent name:
 
 ```bash
-npx skills add blader/humanizer --agent <agent-name>
+npx skills add DG303/humanizer --agent <agent-name>
 ```
 
 ### Claude Code plugin
@@ -35,27 +37,28 @@ npx skills add blader/humanizer --agent <agent-name>
 Claude Code users can also install Humanizer as a plugin:
 
 ```
-/plugin marketplace add blader/humanizer
+/plugin marketplace add DG303/humanizer
 /plugin install humanizer@humanizer
 ```
 
-The skill is then invoked as `/humanizer:humanizer`.
+The skills are then invoked as `/humanizer:humanizer` (rewrite) and `/humanizer:ai-check` (score without editing).
 
 ### Manual
 
-Any agent harness can use the skill directly because the runtime artifact is `SKILL.md`. Install it wherever your harness expects skill directories, or copy `SKILL.md` into an existing skill folder.
+Any agent harness can use the skill directly because the runtime artifact is `SKILL.md`. Install it wherever your harness expects skill directories, or copy `skills/humanizer/SKILL.md` into an existing skill folder.
 
 For example:
 
 ```bash
-git clone https://github.com/blader/humanizer.git /path/to/your/skills/humanizer
+git clone https://github.com/DG303/humanizer.git /tmp/humanizer
+cp -r /tmp/humanizer/skills/humanizer /path/to/your/skills/humanizer
 ```
 
 Or, if you already have this repo cloned:
 
 ```bash
 mkdir -p /path/to/your/skills/humanizer
-cp SKILL.md /path/to/your/skills/humanizer/
+cp skills/humanizer/SKILL.md /path/to/your/skills/humanizer/
 ```
 
 ## Usage
@@ -98,7 +101,7 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
-## 33 Patterns Detected (with Before/After Examples)
+## 42 Patterns Detected (with Before/After Examples)
 
 ### Content Patterns
 
@@ -158,6 +161,25 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 | 24 | **Excessive hedging** | "could potentially possibly" | "may" |
 | 25 | **Generic conclusions** | "The future looks bright" | Specific plans or facts |
 
+### Artifact Patterns
+
+| # | Pattern | Before | After |
+|---|---------|--------|-------|
+| 34 | **Placeholder text and template leftovers** | "[Company Name]... since [year]" | "Acme Robotics... since 2014" |
+| 35 | **Chatbot citation and markup artifacts** | "gained enterprise adoption citeturn0search2" | Remove the token; cite only a verifiable source |
+| 36 | **AI-tool URL tracking parameters** | "launch?utm_source=chatgpt.com" | Strip the tracking parameter |
+
+### Rhythm and Register Patterns
+
+| # | Pattern | Before | After |
+|---|---------|--------|-------|
+| 37 | **Sudden register shift** | "gonna push the fix tonight... It is imperative to note, however" | "gonna push the fix tonight... still want to test more before we ship it though" |
+| 38 | **Question-format headings** | "Why is connection pooling important?" | "Connection pooling" |
+| 39 | **Uniform sentence length** | "The migration finished ahead of schedule last quarter. The team documented every step of the process." | "The migration finished early. The team documented every step, and..." |
+| 40 | **Interchangeable paragraphs** | "Caching improves response times... Monitoring provides visibility into system behavior." | "Caching improves response times... That load reduction only helps if you can see it working: monitoring gives teams..." |
+| 41 | **"Whether" paragraph closers** | "Whether you're building a small script or a large distributed system, it has the tools you need." | Cut the closer |
+| 42 | **Low information density** | "In other words, reviewing code helps find bugs early... Essentially, review is a pre-production quality gate." | Cut the restatements |
+
 ## Full Example
 
 **Before (AI-sounding):**
@@ -191,8 +213,25 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) - Primary source
 - [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) - Maintaining organization
 
+## How it works
+
+The skill applies a catalog of 42 named patterns, each with trigger phrases and a rewrite rule. The patterns map onto the signals detection research measures: word-choice fingerprints (overrepresented vocabulary), sentence rhythm (uniform length, low burstiness), rhetorical scaffolding (rule of three, negative parallelism, signposting), formatting fingerprints (em dashes, bolding, curly quotes, tool artifacts), and discourse structure (interchangeable paragraphs, treadmill restatement). The companion ai-check skill scores the same catalog without editing.
+
+## Known limitations
+
+- This skill makes text read more naturally to human readers. It does not, and cannot, guarantee any outcome against statistical AI detectors (GPTZero, Turnitin, Originality, etc.). Prompt-based rewriting has a documented ceiling: the rewriting model shares the statistical profile detectors measure.
+- Detectors also produce false positives on fully human text, particularly from non-native English speakers and formal registers. A low ai-check score is not proof of human authorship, and a high one is not proof of AI authorship.
+- Aggressive de-telling can flatten a writer's real voice. The iterate loop is capped at two passes for exactly this reason.
+
+## Credits
+
+- Base skill and original 33-pattern catalog: [blader/humanizer](https://github.com/blader/humanizer) (MIT), itself grounded in Wikipedia's "Signs of AI writing".
+- Patterns 34-42 adapted (rewritten, not copied) from concepts in [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) (MIT); see docs/pattern-mapping.md for the full disposition table.
+- Two-skill split, signal taxonomy, and limitations framing inspired by [harshaneel/humanize](https://github.com/harshaneel/humanize) (MIT).
+
 ## Version History
 
+- **3.0.0** - Two-skill suite. Catalog grows 33 → 42: artifact patterns (placeholders, chat citation markup, AI-tool UTM parameters), rhythm/register patterns (register shifts, question headings, uniform sentence length), structural patterns (interchangeable paragraphs, "whether" closers, treadmill writing); trigger extensions to patterns 1, 11, 15, 23. New: named voice profiles (neutral default), detect mode, bounded iterate loop (max 2 passes, guards against over-editing), ai-check scoring skill with artifact band floor, README limitations section replacing any detector-outcome implication. Pattern concepts adapted with credit from Aboudjem/humanizer-skill and framing from harshaneel/humanize (both MIT). Eval record (2026-07-05): five iterations of eval-driven prompt tightening eliminated draft/preamble output pollution, narrator invention, and fabricated specifics; judge-scored meaning preservation now averages 4.2 vs the 2.8.2 baseline's 3.8 on the same fixtures. The zero-leak pass criterion proved unstable under a single strict judge scoring against the enlarged 42-pattern rubric (0-1/5 passes on both baseline and candidate, different residual patterns each run); gate redesign (leak budget, multi-vote judging, rubric parity) is tracked as follow-up work.
 - **2.8.2** - Replaced the full before/after example with a first-person Lisbon trip recap. The after now keeps the same topic, perspective, and rough length as the before while removing the AI tells without becoming clipped or slogan-like. No change to the 33 patterns.
 - **2.8.1** - Added cross-agent installation docs, optional Claude Code plugin packaging, and a compact secondhand-text false-positive guard. No change to the 33 patterns.
 - **2.8.0** - Added style/cadence patterns #31-33 for manufactured punchlines, aphorism formulas, and conversational rhetorical openers; expanded #20 to catch offer-to-continue chatbot closers. 33 patterns total.
