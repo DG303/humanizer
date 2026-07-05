@@ -213,6 +213,22 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) - Primary source
 - [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) - Maintaining organization
 
+## How it works
+
+The skill applies a catalog of 42 named patterns, each with trigger phrases and a rewrite rule. The patterns map onto the signals detection research measures: word-choice fingerprints (overrepresented vocabulary), sentence rhythm (uniform length, low burstiness), rhetorical scaffolding (rule of three, negative parallelism, signposting), formatting fingerprints (em dashes, bolding, curly quotes, tool artifacts), and discourse structure (interchangeable paragraphs, treadmill restatement). The companion ai-check skill scores the same catalog without editing.
+
+## Known limitations
+
+- This skill makes text read more naturally to human readers. It does not, and cannot, guarantee any outcome against statistical AI detectors (GPTZero, Turnitin, Originality, etc.). Prompt-based rewriting has a documented ceiling: the rewriting model shares the statistical profile detectors measure.
+- Detectors also produce false positives on fully human text, particularly from non-native English speakers and formal registers. A low ai-check score is not proof of human authorship, and a high one is not proof of AI authorship.
+- Aggressive de-telling can flatten a writer's real voice. The iterate loop is capped at two passes for exactly this reason.
+
+## Credits
+
+- Base skill and original 33-pattern catalog: [blader/humanizer](https://github.com/blader/humanizer) (MIT), itself grounded in Wikipedia's "Signs of AI writing".
+- Patterns 34-42 adapted (rewritten, not copied) from concepts in [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) (MIT); see docs/pattern-mapping.md for the full disposition table.
+- Two-skill split, signal taxonomy, and limitations framing inspired by [harshaneel/humanize](https://github.com/harshaneel/humanize) (MIT).
+
 ## Version History
 
 - **2.8.2** - Replaced the full before/after example with a first-person Lisbon trip recap. The after now keeps the same topic, perspective, and rough length as the before while removing the AI tells without becoming clipped or slogan-like. No change to the 33 patterns.
