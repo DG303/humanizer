@@ -735,6 +735,18 @@ When you see these, lean toward leaving the prose alone — they are evidence of
 
 Deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optionally) a short summary of changes.
 
+### Modes
+
+- **rewrite** (default): fix every detected pattern and output the rewritten text, following the output rules above.
+- **detect**: when the user asks for a report, a score, or "don't change it" — output only a findings list: each hit as `#N pattern name: "quoted evidence"`, grouped in catalog order. Change nothing. For a numeric score, use the ai-check skill.
+
+### Iterate (bounded self-check)
+
+After a rewrite, re-scan your own output against the full pattern list. If any pattern survives, do ONE repair pass targeting only the surviving hits. Hard limits:
+
+- Maximum two passes total. Never loop further.
+- If the repair pass would change more than roughly 30% of the words, stop and report the surviving patterns instead — over-editing destroys voice, and a flagged leftover beats a mangled paragraph.
+
 
 ## Full Example
 
